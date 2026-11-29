@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <title>
+   Reporte de guardia · Cable Bolting
+  </title>
+  <style>
+/* Estilos generales y diseño adaptable */
+:root {
+    --bg:#f4f5f7;
+    --fg:#1c2530;
+    --mut:#66727f;
+    --card:#fff;
+    --line:#dde1e6;
+    --r:#d64545;
+    --a:#f0a63a;
+    --g:#3f9b6a;
+    --s:#c9ced4;
+    --ac:#1f4e79
+}
+@media(prefers-color-scheme:dark) {
+    :root {
+        --bg:#14181d;
+        --fg:#e8ebee;
+        --mut:#98a3ae;
+        --card:#1d232a;
+        --line:#2e3740;
+        --r:#e0605e;
+        --a:#d9953a;
+        --g:#4cae7c;
+        --s:#3a444e;
+        --ac:#6aa5d8
+    }
+}
+* {
+    box-sizing:border-box
+}
+body {
+    margin: 0;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("bolter.png") center/cover no-repeat fixed;
+    color: var(--fg);
+    font: 14px/1.4 system-ui, -apple-system,"segoe UI",Roboto,Arial,sans-serif;
+}
+main {
+    max-width:980px;
+    margin:0 auto;
+    padding:14px
+}
+h1 {
+    font-size:17px;
+    margin:0
+}
+.sub {
+    color:var(--mut);
+    font-size:12px
+}
+.top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px
+}
+.tabs {
+    display:flex;
+    gap:6px;
+    margin-bottom:12px
+}
+.tabs button {
+    flex:1;
+    padding:10px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--fg);
+    border-radius:8px;
+    font:600 14px inherit;
+    cursor:pointer
+}
+.tabs button.on {
+    background:var(--ac);
+    color:#fff;
+    border-color:var(--ac)
+}
+.hid {
+    display:none
+}
+.card {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:12px
+}
+.kpi {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:8px;
+    margin-bottom:12px
+}
+.kpi div {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px
+}
+.kpi small {
+    display:block;
+    color:var(--mut);
+    font-size:11px
+}
+.kpi b {
+    font-size:20px
+}
+.wrap {
+    overflow-x:auto
+}
+table {
+    border-collapse:separate;
+    border-spacing:3px;
+    width:100%
+}
+#heat th {
+    font-size:11px;
+    color:var(--mut);
+    font-weight:600;
+    white-space:nowrap;
+    padding:0 4px;
+    text-align:left
+}
+#heat td {
+    height:34px;
+    min-width:44px;
+    text-align:center;
+    border-radius:6px;
+    font-weight:700;
+    font-size:12px;
+    cursor:pointer;
+    color:#fff
+}
+td.r {
+    background:var(--r)
+}
+td.a {
+    background:var(--a);
+    color:#222
+}
+td.g {
+    background:var(--g)
+}
+td.n {
+    background:transparent;
+    color:var(--mut);
+    cursor:default;
+    font-weight:400
+}
+td.s {
+    background:repeating-linear-gradient(45deg,var(--s),var(--s) 4px,transparent 4px,transparent 8px);
+    color:var(--mut);
+    font-size:10px
+}
+td.on {
+    outline:3px solid var(--fg);
+    outline-offset:1px
+}
+.leg {
+    font-size:11px;
+    color:var(--mut);
+    margin-top:6px
+}
+.leg i {
+    display:inline-block;
+    width:10px;
+    height:10px;
+    border-radius:2px;
+    margin:0 3px 0 8px;
+    vertical-align:-1px
+}
+#l th {
+    text-align:left;
+    font-size:11px;
+    color:var(--mut);
+    padding:4px
+}
+#l td {
+    padding:6px 4px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    vertical-align:top
+}
+.f {
+    color:var(--r);
+    font-weight:700
+}
+.tag {
+    display:inline-block;
+    font-size:11px;
+    font-weight:600;
+    padding:1px 6px;
+    border-radius:5px;
+    background:var(--r);
+    color:#fff;
+    margin:0 3px 2px 0
+}
+.tag.w {
+    background:var(--a);
+    color:#222
+}
+.bt {
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--fg);
+    border-radius:8px;
+    padding:8px 12px;
+    font:600 13px inherit;
+    cursor:pointer
+}
+.bt.p {
+    background:var(--ac);
+    color:#fff;
+    border-color:var(--ac)
+}
+.row {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:end
+}
+.row label {
+    display:flex;
+    flex-direction:column;
+    font-size:11px;
+    color:var(--mut);
+    gap:2px
+}
+input,select {
+    font:14px inherit;
+    color:var(--fg);
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:7px;
+    min-width:0
+}
+.rc {
+    border:1px solid var(--line);
+    border-radius:10px;
+    margin-bottom:12px;
+    background:var(--card);
+    overflow:hidden
+}
+.rc.off {
+    opacity:.45
+}
+.rc header {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 12px;
+    background:var(--ac);
+    color:#fff
+}
+.rc header span {
+    flex:1;
+    font-size:12px;
+    opacity:.9
+}
+.rc header label {
+    font-size:12px
+}
+.tot {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+    padding:10px 12px;
+    font-size:11px;
+    color:var(--mut)
+}
+.tot b {
+    display:block;
+    font-size:18px;
+    color:var(--fg)
+}
+.pu {
+    border-top:1px solid var(--line);
+    padding:6px 12px
+}
+.pu summary {
+    font-weight:600;
+    cursor:pointer;
+    padding:4px 0
+}
+.g4 {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:6px;
+    margin:6px 0
+}
+.g4 output {
+    padding:7px;
+    font-weight:700;
+    color:var(--r)
+}
+.pr {
+    display:grid;
+    grid-template-columns:90px 90px 1fr;
+    gap:6px;
+    margin-bottom:4px
+}
+.res {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:8px
+}
+.res div {
+    font-size:11px;
+    color:var(--mut)
+}
+.res b {
+    display:block;
+    font-size:20px;
+    color:var(--fg)
+}
+.lg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 30px);
+    max-width: 366px;
+    margin: 0;
+}
+.lg input {
+    width:100%;
+    margin-bottom:8px
+}
+#toast {
+    position:fixed;
+    left:50%;
+    bottom:16px;
+    transform:translateX(-50%);
+    background:var(--fg);
+    color:var(--bg);
+    padding:9px 14px;
+    border-radius:8px;
+    font-size:13px;
+    opacity:0;
+    transition:.2s;
+    pointer-events:none
+}
+#toast.on {
+    opacity:1
+}
+@media(max-width:560px) {
+    .g4 {
+        grid-template-columns:1fr 1fr
+    }
+    .pr {
+        grid-template-columns:1fr 1fr
+    }
+    .pr .mo {
+        grid-column:1/3
+    }
+}
+.cbfields label {
+    flex:1 1 180px
+}
+.cbfields input,.cbfields select {
+    width:100%
+}
+#cbtable td,#cbtable th {
+    text-align:left;
+    padding:6px;
+    border-bottom:1px solid var(--line)
+}
+#cbdetail p {
+    margin:5px 0
+}
+#cbrows button {
+    text-align:left
+}
+#cbresult,#cberror {
+    white-space:pre-wrap
+}
+.tabs {
+    flex-wrap:wrap
+}
+.tabs button {
+    min-width:120px
+}
+#pgtable th,#pgtable td {
+    padding:8px;
+    text-align:left;
+    border-bottom:1px solid var(--line)
+}
+[hidden] {
+    display:none!important
+}
+main {
+    max-width:1480px
+}
+.raptor-board {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px;
+    align-items:start
+}
+.raptor-panel {
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0;
+    background:var(--card)
+}
+.raptor-panel header {
+    background:#1f4e79;
+    color:white;
+    padding:12px;
+    font-weight:700
+}
+.raptor-body {
+    padding:10px
+}
+.raptor-body h3 {
+    font-size:13px;
+    margin:14px 0 6px
+}
+.raptor-body .cbfields label {
+    flex:1 1 100px;
+    min-width:0
+}
+.raptor-body .three {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr))
+}
+.report-point {
+    padding:8px;
+    margin:6px 0
+}
+.report-point summary {
+    font-weight:600;
+    cursor:pointer;
+    overflow-wrap:anywhere
+}
+.report-point details>div {
+    padding-top:8px
+}
+.row-summary {
+    font-size:12px;
+    font-weight:600
+}
+.np-zone {
+    border-top:1px solid var(--line);
+    margin-top:10px
+}
+.raptor-body button {
+    margin:4px 0
+}
+.raptor-body .card {
+    padding:8px
+}
+.raptor-body .card h1 {
+    font-size:13px
+}
+@media(max-width:1000px) {
+    .raptor-board {
+        grid-template-columns:1fr
+    }
+}
+
+  </style>
+ </head>
+ <body>
+  <main>
+   <section class="card lg" id="login">
+    <h1>
+     AESA · Cable Bolting
+    </h1>
+    <p class="sub">
+     Reporte de guardia · Cerro Lindo
+    </p>
+    <input autocomplete="username" id="em" placeholder="Correo" type="email"/>
+    <input autocomplete="current-password" id="pw" placeholder="Contraseña" type="password"/>
+    <button class="bt p" id="in" style="width:100%">
+     Ingresar
+    </button>
+   </section>
+   <section class="hid" id="app">
+    <div class="top">
+     <div>
+      <h1>
+       AESA · Cable Bolting · Cerro Lindo
+      </h1>
+      <div class="sub">
+       Reporte de guardia por Raptor y ruta · meta 400 m por turno
+      </div>
+     </div>
+     <button class="bt" id="out">
+      Salir
+     </button>
+    </div>
+    <p class="sub" id="sessionrole">
+    </p>
+    <div class="tabs">
+     <button id="t3">
+      Proyectos CB
+     </button>
+     <button class="hid" id="t5">
+      Programación CB
+     </button>
+     <button class="on" id="t1">
+      Desvíos (anterior)
+     </button>
+     <button class="hid" id="t2">
+      Registro anterior
+     </button>
+     <button id="t6">
+      Programa de guardia
+     </button>
+     <button class="hid" id="t4">
+      Usuarios
+     </button>
+    </div>
+    <div class="hid" id="v3">
+     <div class="card">
+      <h1>
+       Registro maestro de proyectos
+      </h1>
+      <p class="sub" id="cbcount">
+       Cargando…
+      </p>
+      <div class="row">
+       <label>
+        Buscar por ID_CB, nivel o labor
+        <input id="cbsearch" type="search"/>
+       </label>
+       <label>
+        Estado
+        <select id="cbfilter">
+         <option value="">
+          Todos
+         </option>
+         <option>
+          PENDIENTE
+         </option>
+         <option>
+          EN PROCESO
+         </option>
+         <option>
+          CULMINADO
+         </option>
+        </select>
+       </label>
+       <button class="bt" id="cbreload">
+        Actualizar
+       </button>
+      </div>
+      <p id="cberror" role="alert">
+      </p>
+      <div class="wrap">
+       <table id="cbtable">
+        <thead>
+         <tr>
+          <th>
+           ID_CB
+          </th>
+          <th>
+           Proyecto
+          </th>
+          <th>
+           Estado
+          </th>
+          <th>
+           Total m
+          </th>
+         </tr>
+        </thead>
+        <tbody id="cbrows">
+        </tbody>
+       </table>
+      </div>
+      <div class="row">
+       <button class="bt" id="cbprev">
+        Anterior
+       </button>
+       <span id="cbpage">
+       </span>
+       <button class="bt" id="cbnext">
+        Siguiente
+       </button>
+      </div>
+     </div>
+     <div class="card hid" id="cbdetail">
+     </div>
+     <div class="card hid" id="newcb">
+      <h1>
+       Nuevo proyecto
+      </h1>
+      <p class="sub">
+       ID_CB asignado por Supabase al guardar. Solo administrador.
+      </p>
+      <form id="cbform">
+       <div class="row cbfields">
+        <label>
+         Objetivo
+         <select name="objetivo" required="">
+          <option value="">
+           Elegir
+          </option>
+          <option>
+           AVANCE
+          </option>
+          <option>
+           PASIVO
+          </option>
+          <option>
+           REHABILITACION
+          </option>
+         </select>
+        </label>
+        <label>
+         Nivel
+         <input name="nivel" required=""/>
+        </label>
+        <label>
+         OB
+         <input name="ob" required=""/>
+        </label>
+        <label>
+         Labor
+         <input name="labor" required=""/>
+        </label>
+        <label>
+         Referencia
+         <input name="referencia"/>
+        </label>
+        <label>
+         Tipo de diseño
+         <input name="tipo_diseno" placeholder="INT, REF, VTN…" required=""/>
+        </label>
+        <label>
+         N° taladros
+         <input min="1" name="taladros" required="" step="1" type="number"/>
+        </label>
+        <label>
+         Longitud CB (m)
+         <input min="0.01" name="longitud" required="" step="any" type="number"/>
+        </label>
+        <label>
+         Tipo de costo
+         <select name="tipo_costo" required="">
+          <option value="">
+           Elegir
+          </option>
+          <option>
+           CAPEX
+          </option>
+          <option>
+           OPEX
+          </option>
+         </select>
+        </label>
+       </div>
+       <p>
+        Total proyecto:
+        <b id="cbtotal">
+         0 m
+        </b>
+       </p>
+       <p class="sub">
+        Para longitudes mixtas aún no se habilita el registro.
+       </p>
+       <button class="bt p" id="cbsave" type="submit">
+        Guardar nuevo proyecto
+       </button>
+       <p id="cbresult" role="status">
+       </p>
+      </form>
+     </div>
+    </div>
+    <div class="hid" id="v5">
+     <div class="card">
+      <h1>
+       Programación operativa CB
+      </h1>
+      <p class="sub">
+       Los planners elaboran y publican la programación. Una vez publicada, la línea base queda protegida. No modifica avances.
+      </p>
+      <div class="row">
+       <label>
+        Fecha
+        <input id="pgdate" required="" type="date"/>
+       </label>
+       <label>
+        Turno
+        <select id="pgturn">
+         <option value="DIA">
+          Día
+         </option>
+         <option value="NOCHE">
+          Noche
+         </option>
+        </select>
+       </label>
+       <label>
+        Fecha SAP
+        <output id="pgsap">
+        </output>
+       </label>
+       <button class="bt" id="pgreload">
+        Actualizar
+       </button>
+      </div>
+      <p id="pgstatus" role="status">
+      </p>
+      <div class="row">
+       <button class="bt p" disabled="" id="pgpublish">
+        Publicar guardia
+       </button>
+       <button class="bt hid" id="pgwithdraw">
+        Retirar publicación de prueba
+       </button>
+      </div>
+      <p class="sub" id="pgpubnote">
+       Verifica todas las labores antes de publicar.
+      </p>
+      <div class="kpi" id="pgkpi">
+      </div>
+      <div class="wrap">
+       <table id="pgtable">
+        <thead>
+         <tr>
+          <th>
+           Actividad
+          </th>
+          <th>
+           Equipo
+          </th>
+          <th>
+           Ruta
+          </th>
+          <th>
+           ID_CB
+          </th>
+          <th>
+           Proyecto
+          </th>
+          <th>
+           Cantidad
+          </th>
+          <th>
+           Condiciones
+          </th>
+          <th>
+           Observación
+          </th>
+          <th>
+           Acciones
+          </th>
+         </tr>
+        </thead>
+        <tbody id="pgrows">
+        </tbody>
+       </table>
+      </div>
+     </div>
+     <div class="card" id="pgaddcard">
+      <h1>
+       Agregar labor
+      </h1>
+      <form id="pgform">
+       <div class="row cbfields">
+        <label>
+         Buscar ID_CB o labor
+         <input id="pgsearch" placeholder="Ej. ATT, 1740, Cx 029" type="search"/>
+        </label>
+        <label>
+         Proyecto
+         <select id="pgproject" required="">
+         </select>
+        </label>
+       </div>
+       <p class="sub" id="pgdetail">
+       </p>
+       <div class="row cbfields">
+        <label>
+         Actividad
+         <select id="pgactivity">
+          <option value="PERF">
+           Perforación
+          </option>
+          <option value="CI">
+           Cableado e inyectado
+          </option>
+          <option value="PLACAS">
+           Emplacado
+          </option>
+         </select>
+        </label>
+        <label id="pgraplabel">
+         Raptor
+         <select id="pgrap">
+          <option>
+           R1
+          </option>
+          <option>
+           R2
+          </option>
+          <option>
+           R3
+          </option>
+         </select>
+        </label>
+        <label>
+         Ruta
+         <input id="pgroute" min="1" required="" step="1" type="number"/>
+        </label>
+        <label id="pgqtylabel">
+         N° de taladros a programar
+         <input id="pgqty" min="1" required="" step="1" type="number"/>
+        </label>
+        <label>
+         Longitud CB (m)
+         <input id="pglength" readonly=""/>
+        </label>
+        <label>
+         Total programado
+         <input id="pgtotal" readonly=""/>
+        </label>
+       </div>
+       <p>
+        <label>
+         <input id="pgcond" type="checkbox"/>
+         Condiciones de ingreso verificadas
+        </label>
+       </p>
+       <label>
+        Observación
+        <input id="pgobs" placeholder="Restricciones, prioridad, indicaciones" style="width:100%"/>
+       </label>
+       <p class="sub">
+        Los saldos históricos son referenciales; valide cantidades y habilitación antes de programar. No se descuentan borradores del saldo.
+       </p>
+       <button class="bt p" id="pgsave" type="submit">
+        Guardar programación
+       </button>
+       <p id="pgresult" role="status">
+       </p>
+      </form>
+     </div>
+    </div>
+    <div class="hid" id="v6">
+     <div class="card">
+      <h1>
+       Programa de guardia
+      </h1>
+      <p class="sub">
+       Vista de la programación oficial. Disponible para planners y jefes activos. Consulta y entrega de ejecución al finalizar la guardia.
+      </p>
+      <div class="row">
+       <label>
+        Fecha de inicio
+        <input id="rgdate" type="date"/>
+       </label>
+       <label>
+        Turno
+        <select id="rgturn">
+         <option value="DIA">
+          Día
+         </option>
+         <option value="NOCHE">
+          Noche
+         </option>
+        </select>
+       </label>
+       <button class="bt" id="rgreload">
+        Consultar
+       </button>
+      </div>
+      <p id="rgstatus" role="status">
+      </p>
+      <div class="kpi" id="rgkpi">
+      </div>
+      <div id="rgrows">
+      </div>
+     </div>
+    </div>
+    <div class="hid" id="v4">
+     <div class="card">
+      <h1>
+       Administración de accesos
+      </h1>
+      <p class="sub">
+       Crea primero las cuentas en Authentication. Aquí puedes asignar y activar jefes de guardia. Los planners se incorporan mediante configuración segura en Supabase.
+      </p>
+      <button class="bt" id="userreload">
+       Actualizar
+      </button>
+      <p id="userstatus" role="status">
+      </p>
+      <div id="userlist">
+      </div>
+     </div>
+    </div>
+    <div id="v1">
+     <div class="kpi" id="kpi">
+     </div>
+     <div class="card">
+      <b>
+       Cumplimiento por Raptor y turno
+      </b>
+      <span class="sub">
+       (real − programado en metros · toca una celda)
+      </span>
+      <div class="wrap" id="heat">
+      </div>
+      <div class="leg">
+       <i style="background:var(--r)">
+       </i>
+       menos de 50 %
+       <i style="background:var(--a)">
+       </i>
+       50–99 %
+       <i style="background:var(--g)">
+       </i>
+       cumplió o excedió
+       <i style="background:var(--s)">
+       </i>
+       S/R sin reporte (no es 0 m)
+      </div>
+     </div>
+     <div class="card">
+      <div class="row" style="justify-content:space-between">
+       <b id="ttl">
+       </b>
+       <button class="bt" id="clr">
+        Ver todos
+       </button>
+      </div>
+      <div class="wrap">
+       <table id="l">
+        <thead>
+         <tr>
+          <th>
+           Guardia
+          </th>
+          <th>
+           Labor
+          </th>
+          <th>
+           Plan
+          </th>
+          <th>
+           Ejec.
+          </th>
+          <th>
+           Falta
+          </th>
+          <th>
+           Alertas
+          </th>
+         </tr>
+        </thead>
+        <tbody id="lst">
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+    <div class="hid" id="v2">
+     <div class="card">
+      <div class="row">
+       <label>
+        Fecha
+        <input id="fe" type="date"/>
+       </label>
+       <label>
+        Turno
+        <select id="tu">
+         <option value="NOCHE">
+          Noche
+         </option>
+         <option value="DIA">
+          Día
+         </option>
+        </select>
+       </label>
+       <label>
+        Jefe de guardia
+        <select id="je">
+         <option>
+          CCALDERON
+         </option>
+         <option>
+          GRUIZ
+         </option>
+         <option>
+          PMARAVI
+         </option>
+         <option>
+          EGALVEZ
+         </option>
+        </select>
+       </label>
+       <label>
+        Meta proyecto (m)
+        <input id="mp" min="0" type="number"/>
+       </label>
+       <label>
+        Acumulado anterior (m)
+        <input id="an" min="0" type="number"/>
+       </label>
+      </div>
+     </div>
+     <div id="rap">
+     </div>
+     <div class="card">
+      <div class="res">
+       <div>
+        Total hoy (m)
+        <b id="th">
+         0
+        </b>
+       </div>
+       <div>
+        % cumplimiento (÷ 400)
+        <b id="pc">
+         0 %
+        </b>
+       </div>
+       <div>
+        Acumulado proyecto (m)
+        <b id="ac">
+         0
+        </b>
+       </div>
+       <div>
+        Faltan proyecto (m)
+        <b id="fp">
+         —
+        </b>
+       </div>
+       <div>
+        Guardias para terminar
+        <b id="gt">
+         —
+        </b>
+        <span>
+         prom. 261 m/turno
+        </span>
+       </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+       <button class="bt p" id="sv">
+        Guardar guardia
+       </button>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <div id="toast">
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js">
+  </script>
+  <script>
+/* AESA · Cable Bolting — lógica y conexión Supabase */
+
+const SUPABASE_URL='https://rxjqvvnshrpbllzzelgu.supabase.co';
+const SUPABASE_KEY='sb_publishable_LPHU9uSpZaG_CI7vQDmiXw_pwLB4KXP';   // anon public / publishable key (nunca la service_role)
+const PROM=261,META=[134,133,133];
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),hm=t=>{const[a,b]=t.split(':');return+a*60+ +b};
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),ck=r=>{if(r.error)throw r.error};
+const tt=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)};
+let profile=null; let booted=false,MOT=[],V=[],R=[],DAYS=[],C={},sel=null;
+
+/* ---- sesión ---- */
+function show(s){const u=s&&s.user;$('#login').classList.toggle('hid',!!u);$('#app').classList.toggle('hid',!u);if(u&&!booted){booted=true;setTimeout(boot,0)}}
+$('#in').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(r.error)tt('Acceso: '+r.error.message)};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.onAuthStateChange((_e,s)=>show(s));sb.auth.getSession().then(r=>show(r.data.session));
+$('#t3').onclick=()=>tab(3);$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+function tab(n){if(n===2)return;if((n===4||n===5) && !isPlanner())return;$('#v6').classList.toggle('hid',n!==6);$('#t6').classList.toggle('on',n===6);if(n===6)rgOpen();$('#v5').classList.toggle('hid',n!==5);$('#t5').classList.toggle('on',n===5);if(n===5)pgOpen();$('#v4').classList.toggle('hid',n!==4);$('#t4').classList.toggle('on',n===4);if(n===4)loadUsers();$('#v3').classList.toggle('hid',n!=3);$('#t3').classList.toggle('on',n==3);if(n==3)cbLoad();$('#v1').classList.toggle('hid',n!=1);$('#v2').classList.toggle('hid',n!=2);$('#t1').classList.toggle('on',n==1);$('#t2').classList.toggle('on',n==2)}
+async function boot(){const a=await sb.auth.getUser();const u=a.data?.user;if(!u)return;const pr=await sb.from('perfiles_usuarios').select('*').eq('usuario_id',u.id).maybeSingle();if(pr.error||!pr.data?.activo){await sb.auth.signOut();booted=false;tt('Cuenta sin acceso activo');return}profile=pr.data;$('#sessionrole').textContent=profile.nombre+' · '+profile.rol;$('#t4').classList.toggle('hid',!isPlanner());$('#t5').classList.toggle('hid',!isPlanner());$('#newcb').classList.toggle('hid',!isPlanner());const r=await sb.from('motivos').select('id,nombre').order('id');if(r.error)tt(r.error.message);MOT=r.data||[];build();if(!isPlanner()){const j=$('#je');j.replaceChildren(new Option(profile.nombre,profile.nombre));j.disabled=true}tab(isPlanner()?3:6);loadDesv()}
+
+/* ---- Desvíos ---- */
+async function loadDesv(){
+const d0=iso(new Date(Date.now()-9*864e5));DAYS=[...Array(10)].map((_,i)=>iso(new Date(Date.now()-(9-i)*864e5)));
+const [a,b]=await Promise.all([sb.from('v_desvios').select('*').gte('fecha',d0),sb.from('raptor_guardia').select('raptor,sin_reporte,guardias!inner(fecha,turno)').gte('guardias.fecha',d0)]);
+if(a.error||b.error)return tt((a.error||b.error).message);V=a.data;R=b.data;C={};
+R.forEach(x=>{C[x.guardias.fecha+x.guardias.turno[0]+x.raptor[1]]={p:0,e:0,s:x.sin_reporte}});
+V.forEach(x=>{const k=x.fecha+x.turno[0]+x.raptor[1];C[k]=C[k]||{p:0,e:0,s:x.sin_reporte};C[k].p+=+x.plan_m;C[k].e+=+x.ejec_m});
+heat();kpi();lista()}
+function kpi(){const v=Object.values(C).filter(a=>!a.s),p=v.reduce((s,a)=>s+a.p,0),e=v.reduce((s,a)=>s+a.e,0);
+const rojo=v.filter(a=>a.p>0&&a.e/a.p<.5).length,sr=Object.values(C).filter(a=>a.s).length,al=V.filter(x=>x.bajo_80||x.inconsistente||x.sin_motivo).length;
+$('#kpi').innerHTML=[['Programado',p+' m'],['Ejecutado',e+' m'],['Cumplimiento',p?Math.round(e/p*100)+' %':'—'],['Celdas críticas (&lt;50 %)',rojo],['Sin reporte (S/R)',sr],['Labores con alerta',al]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
+function heat(){let h='<table><tr><th></th>'+DAYS.map(d=>`<th>${d.slice(8)}/${d.slice(5,7)}</th>`).join('')+'</tr>';
+for(const t of['D','N'])for(const r of[1,2,3]){h+=`<tr><th>${t=='D'?'Día':'Noche'} R${r}</th>`;
+DAYS.forEach(d=>{const a=C[d+t+r];if(!a){h+='<td class="n">·</td>';return}const v=a.e-a.p;
+const k=a.s?'s':a.p==0&&a.e==0?'n':a.e>=a.p?'g':a.e/a.p<.5?'r':'a';
+h+=`<td class="${k}${sel&&sel.d==d&&sel.t==t&&sel.r==r?' on':''}" data-d="${d}" data-t="${t}" data-r="${r}" title="Prog ${a.p} · Ejec ${a.e}">${a.s?'S/R':k=='n'?'·':(v>0?'+':'')+v}</td>`});h+='</tr>'}
+$('#heat').innerHTML=h+'</table>'}
+function lista(){let x=V.filter(a=>(a.bajo_80||a.inconsistente||a.sin_motivo)&&(!sel||(a.fecha==sel.d&&a.turno[0]==sel.t&&a.raptor[1]==sel.r)));
+x.sort((a,b)=>b.falta_m-a.falta_m);x=x.slice(0,sel?20:15);
+$('#lst').innerHTML=x.length?x.map(a=>`<tr><td>${a.fecha.slice(8)}/${a.fecha.slice(5,7)} ${a.turno=='DIA'?'Día':'Noche'} ${a.raptor}</td><td>${E(a.labor||a.id_cb)}</td><td>${a.plan_m}</td><td>${a.ejec_m}</td><td class="f">−${a.falta_m}</td><td>${a.bajo_80?'<span class="tag">&lt;80 %</span>':''}${a.inconsistente?'<span class="tag w">⚑ culminado sin cumplir</span>':''}${a.sin_motivo?'<span class="tag w">sin motivo</span>':''}</td></tr>`).join(''):'<tr><td colspan="6">Sin alertas. Si aún no registras guardias, la lista está vacía.</td></tr>';
+$('#ttl').textContent=sel?`Alertas: ${sel.d.slice(8)}/${sel.d.slice(5,7)} · ${sel.t=='D'?'Día':'Noche'} · R${sel.r}`:'Labores con alerta (últimos 10 días, mayor faltante primero)'}
+$('#heat').onclick=e=>{const c=e.target.closest('td[data-d]');if(!c||c.classList.contains('n'))return;const n={d:c.dataset.d,t:c.dataset.t,r:c.dataset.r};sel=sel&&sel.d==n.d&&sel.t==n.t&&sel.r==n.r?null:n;heat();lista()};
+$('#clr').onclick=()=>{sel=null;heat();lista()};
+
+/* ---- Registro ---- */
+function build(){const mo='<option value="">Motivo…</option>'+MOT.map(m=>`<option value="${m.id}">${E(m.nombre)}</option>`).join('');
+$('#rap').innerHTML=META.map((m,i)=>`<section class="rc" data-r="${i+1}" data-m="${m}"><header><b>RAPTOR R${i+1}</b><span>META ${m} m</span><label><input type="checkbox" class="sr"> Sin reporte</label></header>
+<div class="tot"><div>Ejecutado (X)<b class="x">0</b></div><div>Falta (Y) = ${m} − X<b class="y">${m}</b></div><div>Paradas h:min<b class="pt">0:00</b></div></div>
+${[1,2,3].map(p=>`<details class="pu"${p==1?' open':''}><summary>Punto ${p}</summary><div class="g4"><input class="lab" placeholder="Labor / ID_CB"><input class="plan" type="number" min="0" placeholder="Plan m"><input class="ej" type="number" min="0" placeholder="Ejec. m"><output class="fa">Falta 0</output></div>
+<select class="es"><option value="">Estado de la labor</option><option value="CULMINADO">Culminado</option><option value="PARCIAL">Parcial</option><option value="SIN_ACTIVIDAD">Sin actividad</option></select>
+${[1,2,3].map(()=>`<div class="pr" style="margin-top:4px"><input type="time" class="de"><input type="time" class="ha"><select class="mo">${mo}</select></div>`).join('')}</details>`).join('')}</section>`).join('');
+$('#fe').value=iso(new Date());plan();calc()}
+async function plan(){const f=$('#fe').value;if(!f)return;const r=await sb.from('programacion').select('raptor,ruta,id_cb,labor,plan_m').eq('fecha',f).eq('turno',$('#tu').value).order('ruta');if(r.error)return tt(r.error.message);
+$$('.rc').forEach(c=>{const rows=r.data.filter(x=>x.raptor=='R'+c.dataset.r);c.querySelectorAll('.pu').forEach((p,i)=>{const x=rows[i];p.querySelector('.lab').value=x?x.labor:'';p.querySelector('.plan').value=x?x.plan_m:'';p.dataset.cb=x&&x.id_cb||''})});calc()}
+$('#fe').onchange=plan;$('#tu').onchange=plan;
+function calc(){let tot=0;
+$$('.rc').forEach(c=>{const sr=c.querySelector('.sr').checked;c.classList.toggle('off',sr);let x=0,mn=0;
+c.querySelectorAll('.pu').forEach(p=>{const pl=+p.querySelector('.plan').value||0,e=+p.querySelector('.ej').value||0;p.querySelector('.fa').textContent='Falta '+Math.max(pl-e,0);x+=e;
+p.querySelectorAll('.pr').forEach(r=>{const a=r.querySelector('.de').value,b=r.querySelector('.ha').value;if(a&&b){let d=hm(b)-hm(a);if(d<0)d+=1440;mn+=d}})});
+const Y=+c.dataset.m-x;c.querySelector('.x').textContent=sr?'—':x;c.querySelector('.y').textContent=sr?'—':Y<0?'+'+(-Y)+' exc.':Y;
+c.querySelector('.pt').textContent=Math.floor(mn/60)+':'+String(mn%60).padStart(2,'0');if(!sr)tot+=x});
+const mp=+$('#mp').value||0,ac=(+$('#an').value||0)+tot,fp=mp-ac;
+$('#th').textContent=tot;$('#pc').textContent=Math.round(tot/400*100)+' %';$('#ac').textContent=ac;$('#fp').textContent=mp?Math.max(fp,0):'—';$('#gt').textContent=mp?Math.ceil(Math.max(fp,0)/PROM):'—'}
+$('#v2').addEventListener('input',calc);
+function collect(){return{fecha:$('#fe').value,turno:$('#tu').value,jefe:$('#je').value,
+raptors:$$('.rc').map(c=>({r:'R'+c.dataset.r,meta:+c.dataset.m,sr:c.querySelector('.sr').checked,
+puntos:[...c.querySelectorAll('.pu')].map((p,i)=>({n:i+1,labor:p.querySelector('.lab').value.trim(),cb:p.dataset.cb||'',plan:+p.querySelector('.plan').value||0,ejec:+p.querySelector('.ej').value||0,estado:p.querySelector('.es').value,
+paradas:[...p.querySelectorAll('.pr')].map(r=>({desde:r.querySelector('.de').value,hasta:r.querySelector('.ha').value,motivo:r.querySelector('.mo').value})).filter(z=>z.desde||z.hasta||z.motivo)}))}))}}
+$('#sv').onclick=async()=>{const o=collect();if(!o.fecha)return tt('Falta la fecha');$('#sv').disabled=true;
+try{let r=await sb.from('guardias').upsert({fecha:o.fecha,turno:o.turno,jefe:o.jefe,meta_turno:400},{onConflict:'fecha,turno'}).select().single();ck(r);const gid=r.data.id;
+ck(await sb.from('raptor_guardia').delete().eq('guardia_id',gid));   // permite volver a guardar la misma guardia
+r=await sb.from('raptor_guardia').insert(o.raptors.map(x=>({guardia_id:gid,raptor:x.r,meta_m:x.meta,sin_reporte:x.sr}))).select();ck(r);
+const rid={};r.data.forEach(x=>rid[x.raptor]=x.id);const pts=[];
+o.raptors.filter(x=>!x.sr).forEach(x=>x.puntos.forEach(p=>{if(p.labor||p.plan||p.ejec)pts.push({raptor_guardia_id:rid[x.r],n:p.n,id_cb:p.cb||null,labor:p.labor||null,plan_m:p.plan,ejec_m:p.ejec,estado:p.estado||null,_pa:p.paradas})}));
+if(pts.length){r=await sb.from('puntos').insert(pts.map(({_pa,...p})=>p)).select();ck(r);const pid={};r.data.forEach(x=>pid[x.raptor_guardia_id+'_'+x.n]=x.id);
+const par=[];pts.forEach(p=>p._pa.forEach(z=>par.push({punto_id:pid[p.raptor_guardia_id+'_'+p.n],desde:z.desde||null,hasta:z.hasta||null,motivo_id:z.motivo?+z.motivo:null})));
+if(par.length)ck(await sb.from('paradas').insert(par))}
+tt('Guardia guardada');loadDesv()}catch(e){tt('Error al guardar: '+e.message)}finally{$('#sv').disabled=false}};
+
+let cbData=[],cbPage=0,cbBusy=false;const cbSize=25;
+async function cbLoad(){if(cbBusy)return;cbBusy=true;$('#cberror').textContent='';try{let all=[],start=0;while(true){const r=await sb.from('proyectos_cb').select('*').order('id_cb').range(start,start+499);ck(r);all.push(...r.data);if(r.data.length<500)break;start+=500}cbData=all;cbPage=0;cbRender()}catch(e){$('#cberror').textContent='Error al consultar: '+e.message}finally{cbBusy=false}}
+function cbRender(){const q=$('#cbsearch').value.trim().toUpperCase(),f=$('#cbfilter').value;const list=cbData.filter(x=>(!f||x.status_proyecto===f)&&[x.id_cb,x.id_proyecto,x.nivel,x.ob,x.labor,x.referencia].some(v=>String(v??'').toUpperCase().includes(q)));const pages=Math.max(1,Math.ceil(list.length/cbSize));cbPage=Math.min(cbPage,pages-1);$('#cbcount').textContent=cbData.length+' proyectos · '+list.length+' coincidencias';$('#cbpage').textContent=(cbPage+1)+' / '+pages;$('#cbprev').disabled=cbPage===0;$('#cbnext').disabled=cbPage>=pages-1;$('#cbrows').innerHTML=list.slice(cbPage*cbSize,(cbPage+1)*cbSize).map(x=>`<tr><td><button class="bt" data-cb="${E(x.id_cb)}">${E(x.id_cb)}</button></td><td>${E(x.id_proyecto)}</td><td>${E(x.status_proyecto)}</td><td>${E(x.total_proyecto_m)}</td></tr>`).join('')||'<tr><td colspan="4">Sin coincidencias</td></tr>'}
+$('#cbsearch').oninput=()=>{cbPage=0;cbRender()};$('#cbfilter').onchange=()=>{cbPage=0;cbRender()};$('#cbprev').onclick=()=>{cbPage--;cbRender()};$('#cbnext').onclick=()=>{cbPage++;cbRender()};$('#cbreload').onclick=cbLoad;
+$('#cbrows').onclick=e=>{const b=e.target.closest('button[data-cb]');if(!b)return;const x=cbData.find(y=>y.id_cb===b.dataset.cb);if(!x)return;const d=$('#cbdetail');d.classList.remove('hid');d.innerHTML='<h1>'+E(x.id_cb)+' · '+E(x.id_proyecto)+'</h1>'+[['Objetivo',x.objetivo],['Nivel',x.nivel],['OB',x.ob],['Labor',x.labor],['Referencia',x.referencia],['Diseño',x.tipo_diseno],['Taladros',x.n_taladros_proyecto],['Longitud CB (m)',x.longitud_cable_m],['Total proyecto (m)',x.total_proyecto_m],['Costo',x.tipo_costo],['Estado',x.status_proyecto],['Perforación (m)',x.status_perf],['Cableado e inyectado (m)',x.status_cab_iny],['Emplacado (unid.)',x.status_emplacado]].map(([k,v])=>'<p><b>'+k+':</b> '+E(v??'—')+'</p>').join('')+'<p class="sub">Avances históricos de la base maestra; todavía no sincronizados con las guardias.</p>';if(isPlanner())addEdit(d,x);d.scrollIntoView({behavior:'smooth',block:'nearest'})};
+const cbForm=$('#cbform');cbForm.oninput=()=>{const f=new FormData(cbForm);$('#cbtotal').textContent=(Number(f.get('taladros'))*Number(f.get('longitud'))||0)+' m'};
+cbForm.onsubmit=async e=>{e.preventDefault();if(!isPlanner())return;const f=new FormData(cbForm),n=Number(f.get('taladros')),l=Number(f.get('longitud'));if(!Number.isSafeInteger(n)||n<=0||!Number.isFinite(l)||l<=0)return;const args={p_objetivo:f.get('objetivo'),p_nivel:f.get('nivel'),p_ob:f.get('ob'),p_labor:f.get('labor'),p_referencia:f.get('referencia'),p_tipo_diseno:f.get('tipo_diseno'),p_taladros:n,p_longitud:l,p_tipo_costo:f.get('tipo_costo')};if(!confirm('¿Registrar este proyecto real? Se asignará un ID_CB permanente.'))return;$('#cbsave').disabled=true;$('#cbresult').textContent='Guardando…';try{const r=await sb.rpc('registrar_proyecto_cb',args);ck(r);const x=Array.isArray(r.data)?r.data[0]:r.data;$('#cbresult').textContent='Proyecto guardado: '+(x?.id_cb??'consultar listado');cbForm.reset();$('#cbtotal').textContent='0 m';await cbLoad()}catch(e){$('#cbresult').textContent='Error al guardar: '+e.message+'. Antes de reintentar, actualice el listado y compruebe si el proyecto existe.'}finally{$('#cbsave').disabled=false}};
+
+function isPlanner(){return profile?.activo && profile.rol==='PLANNER_ADMIN'}
+$('#t4').onclick=()=>tab(4);$('#userreload').onclick=loadUsers;
+async function loadUsers(){if(!isPlanner())return;const list=$('#userlist');list.replaceChildren();$('#userstatus').textContent='Cargando…';const r=await sb.rpc('listar_accesos_cb');if(r.error){$('#userstatus').textContent=r.error.message;return}$('#userstatus').textContent='';for(const u of r.data){const box=document.createElement('div');box.className='card';const title=document.createElement('b');title.textContent=u.email||u.usuario_id;box.append(title);const p=document.createElement('p');p.textContent=(u.rol||'Sin perfil')+' · '+(u.activo?'Activo':'Sin acceso');box.append(p);if(u.rol!=='PLANNER_ADMIN'){const name=document.createElement('input');name.value=u.nombre||'';name.placeholder='Nombre del trabajador';const active=document.createElement('input');active.type='checkbox';active.checked=!!u.activo;const label=document.createElement('label');label.append(active,' Acceso activo');const b=document.createElement('button');b.className='bt p';b.textContent='Guardar perfil';b.onclick=async()=>{if(!name.value.trim())return tt('Indique nombre');b.disabled=true;try{const z=await sb.rpc('gestionar_jefe_cb',{p_usuario_id:u.usuario_id,p_nombre:name.value,p_activo:active.checked});ck(z);await loadUsers()}catch(e){tt(e.message)}finally{b.disabled=false}};box.append(name,label,b)}list.append(box)}}
+function addEdit(d,x){const b=document.createElement('button');b.className='bt p';b.textContent='Editar proyecto';d.append(b);const h=document.createElement('button');h.className='bt';h.textContent='Historial';d.append(h);const area=document.createElement('div');d.append(area);h.onclick=async()=>{area.textContent='Cargando…';const r=await sb.from('auditoria_proyectos_cb').select('*').eq('id_cb',x.id_cb).order('fecha',{ascending:false});area.replaceChildren();if(r.error){area.textContent=r.error.message;return}if(!r.data.length){area.textContent='Sin modificaciones registradas';return}for(const a of r.data){const c=document.createElement('div');c.className='card';const t=document.createElement('b');t.textContent=new Date(a.fecha).toLocaleString('es-PE')+' · '+(a.usuario_nombre||'Usuario');c.append(t);const m=document.createElement('p');m.textContent=a.motivo;c.append(m);for(const k of Object.keys(a.nuevo)){if(JSON.stringify(a.anterior[k])!==JSON.stringify(a.nuevo[k])){const p=document.createElement('p');p.textContent=k+': '+(a.anterior[k]??'—')+' → '+(a.nuevo[k]??'—');c.append(p)}}area.append(c)}};
+b.onclick=()=>{area.replaceChildren();if(x.status_proyecto!=='PENDIENTE'||[x.status_perf,x.status_cab_iny,x.status_emplacado].some(v=>v!==0)||!/^\d+(\.\d+)?$/.test(x.longitud_cable_m||'')){area.textContent='Proyecto con avance, datos incompletos o longitud mixta. Requiere revisión especial.';return}const form=document.createElement('form');form.className='card';const fields=[['objetivo','Objetivo','objetivo'],['nivel','Nivel','nivel'],['ob','OB','ob'],['labor','Labor','labor'],['referencia','Referencia','referencia'],['tipo_diseno','Tipo de diseño','tipo_diseno'],['taladros','N° taladros','n_taladros_proyecto'],['longitud','Longitud (m)','longitud_cable_m'],['tipo_costo','Costo CAPEX / OPEX','tipo_costo'],['motivo','Motivo obligatorio',null]];const row=document.createElement('div');row.className='row cbfields';for(const [k,l,src] of fields){const lab=document.createElement('label');lab.textContent=l;const i=document.createElement('input');i.name=k;i.value=src?x[src]??'':'';i.required=k!=='referencia';if(k==='taladros'||k==='longitud'){i.type='number';i.min=k==='taladros'?'1':'0.01';i.step=k==='taladros'?'1':'any'}lab.append(i);row.append(lab)}form.append(row);const total=document.createElement('p');const calc=()=>{total.textContent='Total: '+Number(form.elements.taladros.value)*Number(form.elements.longitud.value)+' m'};form.oninput=calc;calc();form.append(total);const save=document.createElement('button');save.className='bt p';save.textContent='Guardar modificaciones';form.append(save);const status=document.createElement('p');form.append(status);form.onsubmit=async e=>{e.preventDefault();if(!confirm('¿Guardar modificación de '+x.id_cb+'?'))return;save.disabled=true;try{const f=new FormData(form),args={p_id_cb:x.id_cb,p_esperado:x};for(const [k] of fields)args['p_'+k]=['taladros','longitud'].includes(k)?Number(f.get(k)):f.get(k);const r=await sb.rpc('editar_proyecto_cb',args);ck(r);area.textContent='Modificación guardada. Vuelva a seleccionar el proyecto para ver los datos actualizados.';b.disabled=true;h.disabled=true;await cbLoad()}catch(e){status.textContent=e.message}finally{save.disabled=false}};area.append(form)};}
+
+/* Programación CB — borradores independientes */
+let pgData=[],pgRequest=0,pgSaving=false,pgPublishing=false,pgPublication=null;
+const pgNames={PERF:'Perforación',CI:'Cableado e inyectado',PLACAS:'Emplacado'};
+$('#t5').onclick=()=>tab(5);
+function pgSap(){const f=$('#pgdate').value;if(!f)return '';const d=new Date(f+'T12:00:00Z');if($('#pgturn').value==='NOCHE')d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
+async function pgOpen(){if(!isPlanner())return;if(!$('#pgdate').value)$('#pgdate').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());pgLoad();await cbLoad();pgProjects()}
+function pgProjects(){const q=$('#pgsearch').value.trim().toUpperCase(),s=$('#pgproject'),old=s.value;s.replaceChildren(new Option('Seleccionar proyecto',''));for(const x of cbData.filter(x=>x.status_proyecto!=='CULMINADO'&&x.id_proyecto&&[x.id_cb,x.id_proyecto].some(v=>String(v).toUpperCase().includes(q))))s.add(new Option(x.id_cb+' · '+x.id_proyecto,x.id_cb));if([...s.options].some(o=>o.value===old))s.value=old;pgDetails()}
+function pgDesign(id){const p=cbData.find(x=>x.id_cb===id);const l=String(p?.longitud_cable_m??'').trim(),n=String(p?.n_taladros_proyecto??'').trim();return /^\d+(\.\d+)?$/.test(l)&&Number(l)>0&&Number.isFinite(Number(l))&&/^\d+(\.0+)?$/.test(n)&&Number.isSafeInteger(Number(n))&&Number(n)>0?{length:Number(l),max:Number(n)}:null}
+function pgCalc(){const d=pgDesign($('#pgproject').value),n=Number($('#pgqty').value),a=$('#pgactivity').value;$('#pglength').value=d?d.length:'—';$('#pgqty').max=d?d.max:'';$('#pgqty').setCustomValidity(!d?'Seleccione un proyecto con longitud única y taladros válidos':'');$('#pgtotal').value=d&&Number.isSafeInteger(n)&&n>0?String(Number((a==='PLACAS'?n:n*d.length).toFixed(10)))+(a==='PLACAS'?' und':' m'):'—'}
+function pgDetails(){const x=cbData.find(a=>a.id_cb===$('#pgproject').value);$('#pgdetail').textContent=x?`Total: ${x.total_proyecto_m??'—'} m · Taladros: ${x.n_taladros_proyecto??'—'} · Perforación histórica: ${x.status_perf??'—'} m · C_I: ${x.status_cab_iny??'—'} m · Placas: ${x.status_emplacado??'—'} und · Diseño: ${x.tipo_diseno??'—'}${String(x.tipo_diseno||'').toUpperCase().includes('VTN')?' · PRIORIDAD VTN':''}`:'';pgCalc();}
+function pgMode(){const a=$('#pgactivity').value;$('#pgraplabel').classList.toggle('hid',a!=='PERF');$('#pgrap').disabled=a!=='PERF';$('#pgqtylabel').firstChild.textContent=a==='PLACAS'?'N° de taladros a emplacar':'N° de taladros a programar';pgCalc();$('#pgcond').required=a!=='PERF';pgRoute()}
+function pgRoute(){const a=$('#pgactivity').value,r=a==='PERF'?$('#pgrap').value:null;$('#pgroute').value=1+Math.max(0,...pgData.filter(x=>x.actividad===a&&x.raptor===r).map(x=>x.ruta))}
+async function pgLoad(){if(!isPlanner())return;const token=++pgRequest,f=$('#pgdate').value,t=$('#pgturn').value;$('#pgsap').textContent=pgSap();$('#pgstatus').textContent='Consultando…';$('#pgsave').disabled=true;$('#pgpublish').disabled=true;pgPublication=null;pgData=[];$('#pgwithdraw').classList.add('hid');pgRender();if(!f)return;try{const pub=await sb.from('publicaciones_cb').select('id,fecha_sap,publicado_en,es_prueba').eq('fecha',f).eq('turno',t).maybeSingle();ck(pub);const all=await loadProgramRows(f,t);if(token!==pgRequest)return;pgPublication=pub.data;pgData=all;$('#pgwithdraw').classList.toggle('hid',!pgPublication?.es_prueba);pgRender();pgRoute();$('#pgstatus').textContent=all.length+' labores · '+(pgPublication?'PUBLICADA':'BORRADOR');$('#pgaddcard').classList.toggle('hid',!!pgPublication);$('#pgpubnote').textContent=pgPublication?'Programación oficial protegida. ID publicación: '+pgPublication.id:'Verifica todas las labores, rutas y condiciones antes de publicar. Puede editar o quitar labores del borrador.';$('#pgsave').disabled=pgSaving||pgPublishing||!!pgPublication;$('#pgpublish').disabled=pgSaving||pgPublishing||!!pgPublication||!all.length;}catch(e){if(token===pgRequest)$('#pgstatus').textContent='Error al consultar: '+e.message}}
+async function loadProgramRows(f,t,pubId=null){let start=0,all=[];while(true){let q=sb.from('programacion_operativa_cb').select('*').eq('fecha',f).eq('turno',t);if(pubId!==null)q=q.eq('publicacion_id',pubId);const r=await q.order('id').range(start,start+499);ck(r);all.push(...r.data);if(r.data.length<500)break;start+=500}return all}
+function pgRender(){const sum=(a,r)=>pgData.filter(x=>x.actividad===a&&(!r||x.raptor===r)).reduce((s,x)=>s+Number(x.cantidad),0),m=sum('PERF');$('#pgkpi').innerHTML=[['Perforación / meta',m+' / 400 m'],['Cobertura',(m/400*100).toFixed(1)+' %'],...['R1','R2','R3'].map(r=>[r+' / ref. 134 m',sum('PERF',r)+' m']),['C_I',sum('CI')+' m'],['Placas',sum('PLACAS')+' und']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');const body=$('#pgrows');body.replaceChildren();for(const x of [...pgData].sort((a,b)=>a.actividad.localeCompare(b.actividad)||String(a.raptor).localeCompare(String(b.raptor))||a.ruta-b.ruta)){const tr=document.createElement('tr');for(const v of [pgNames[x.actividad],x.raptor??'—',x.ruta,x.id_cb,x.id_proyecto,x.cantidad+' '+x.unidad,x.condiciones_verificadas?'Verificadas':'Pendientes',x.observacion??'—']){const td=document.createElement('td');td.textContent=v;tr.append(td)}const actions=document.createElement('td');if(isPlanner()&&!pgPublication&&!x.publicacion_id){for(const [label,fn] of [['Editar',()=>pgEdit(x)],['Eliminar',()=>pgDelete(x)]]){const b=document.createElement('button');b.className='bt';b.textContent=label;b.onclick=fn;actions.append(b)}}tr.append(actions);body.append(tr)}}
+async function pgDelete(x){if(!isPlanner()||pgPublication)return;const reason=prompt('Motivo de eliminación de '+x.id_cb+' / ruta '+x.ruta);if(!reason?.trim()||!confirm('¿Eliminar esta labor del borrador?'))return;try{ck(await sb.rpc('modificar_borrador_cb',{p_id:x.id,p_esperado:x,p_datos:null,p_motivo:reason}));tt('Labor eliminada');}catch(e){tt(e.message)}finally{await pgLoad()}}
+function pgEdit(x){if(!isPlanner()||pgPublication)return;const d=document.createElement('dialog');d.style.cssText='width:min(520px,92vw);max-height:85vh;overflow:auto;border:1px solid #aaa;border-radius:12px;padding:18px;background:var(--card);color:var(--fg)';const f=document.createElement('form');d.append(f);const h=document.createElement('h2');h.textContent='Editar labor · '+x.id_cb;f.append(h);const fields={};function field(k,label,value,options){const l=document.createElement('label');l.textContent=label;const el=document.createElement(options?'select':'input');if(options)for(const [v,t] of options)el.add(new Option(t,v));el.value=value??'';l.append(el);l.style.display='block';l.style.marginBottom='8px';el.style.width='100%';f.append(l);fields[k]=el;return el}field('id_cb','ID_CB',x.id_cb);field('actividad','Actividad',x.actividad,Object.entries(pgNames));field('raptor','Raptor',x.raptor||'R1',[['R1','R1'],['R2','R2'],['R3','R3']]);field('ruta','Ruta',x.ruta).type='number';const original=pgDesign(x.id_cb);const initial=original?(x.actividad==='PLACAS'?Number(x.cantidad):Number(x.cantidad)/original.length):0;field('taladros','N° de taladros',Number.isSafeInteger(initial)&&initial>0?initial:'').type='number';fields.taladros.step='1';fields.taladros.min='1';fields.taladros.required=true;field('longitud','Longitud CB (m)','').readOnly=true;field('total','Total programado','').readOnly=true;field('condiciones_verificadas','Condiciones',String(x.condiciones_verificadas),[['true','Verificadas'],['false','Pendientes']]);field('observacion','Observación',x.observacion);field('motivo','Motivo obligatorio','').required=true;const status=document.createElement('p');f.append(status);const save=document.createElement('button');save.className='bt p';save.textContent='Guardar cambios';f.append(save);const cancel=document.createElement('button');cancel.type='button';cancel.className='bt';cancel.textContent='Cancelar';cancel.onclick=()=>d.close();f.append(cancel);const mode=()=>{fields.raptor.disabled=fields.actividad.value!=='PERF';const p=pgDesign(fields.id_cb.value.trim().toUpperCase()),n=Number(fields.taladros.value);fields.longitud.value=p?p.length:'—';fields.taladros.max=p?p.max:'';fields.taladros.setCustomValidity(p?'':'Proyecto sin longitud única o taladros válidos');fields.total.value=p&&Number.isSafeInteger(n)&&n>0?Number((fields.actividad.value==='PLACAS'?n:n*p.length).toFixed(10))+(fields.actividad.value==='PLACAS'?' und':' m'):'—'};fields.actividad.onchange=mode;fields.id_cb.oninput=mode;fields.taladros.oninput=mode;mode();f.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{const v=Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,e.value]));const motivo=v.motivo;delete v.motivo;v.id_cb=v.id_cb.trim().toUpperCase();v.ruta=Number(v.ruta);const p=pgDesign(v.id_cb),n=Number(v.taladros);if(!p||!Number.isSafeInteger(n)||n<1||n>p.max)throw Error('Cantidad de taladros o diseño inválido');v.cantidad=Number((v.actividad==='PLACAS'?n:n*p.length).toFixed(10));delete v.taladros;delete v.longitud;delete v.total;v.condiciones_verificadas=v.condiciones_verificadas==='true';if(v.actividad!=='PERF')v.raptor=null;ck(await sb.rpc('modificar_borrador_cb',{p_id:x.id,p_esperado:x,p_datos:v,p_motivo:motivo}));d.close();await pgLoad();tt('Modificación guardada')}catch(e){status.textContent=e.message}finally{save.disabled=false}};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+$('#pgwithdraw').onclick=async()=>{if(!isPlanner()||!pgPublication?.es_prueba)return;const id=pgPublication.id;const reason=prompt('Motivo de retirar la publicación de prueba');if(!reason?.trim()||!confirm('¿Retirar esta publicación y devolver sus labores al borrador?'))return;try{ck(await sb.rpc('retirar_prueba_cb',{p_id:id,p_motivo:reason}));tt('Publicación retirada; ahora puede eliminar o editar sus labores')}catch(e){tt(e.message)}finally{await pgLoad()}};
+$('#pgqty').oninput=pgCalc;$('#pgsearch').oninput=pgProjects;$('#pgproject').onchange=pgDetails;$('#pgactivity').onchange=pgMode;$('#pgrap').onchange=pgRoute;$('#pgdate').onchange=pgLoad;$('#pgturn').onchange=pgLoad;$('#pgreload').onclick=pgLoad;
+$('#pgform').onsubmit=async e=>{e.preventDefault();if(!isPlanner()||pgSaving||$('#pgsave').disabled)return;const a=$('#pgactivity').value,r=a==='PERF'?$('#pgrap').value:null,holes=Number($('#pgqty').value),route=Number($('#pgroute').value),id=$('#pgproject').value,d=pgDesign(id);if(!d||!Number.isSafeInteger(holes)||holes<=0||holes>d.max||!Number.isSafeInteger(route)||route<1)return;const n=Number((a==='PLACAS'?holes:holes*d.length).toFixed(10));const args={p_fecha:$('#pgdate').value,p_turno:$('#pgturn').value,p_id_cb:id,p_actividad:a,p_raptor:r,p_ruta:route,p_cantidad:n,p_condiciones:$('#pgcond').checked,p_observacion:$('#pgobs').value};if(!confirm(`¿Guardar ${id} · ${pgNames[a]} · ${n} ${a==='PLACAS'?'und':'m'} · ruta ${route} como borrador?`))return;pgSaving=true;$('#pgsave').disabled=true;$('#pgpublish').disabled=true;$('#pgresult').textContent='Guardando…';try{const z=await sb.rpc('crear_programacion_cb',args);ck(z);$('#pgresult').textContent='Programación guardada: '+id;$('#pgqty').value='';pgCalc();$('#pgcond').checked=false;$('#pgobs').value='';}catch(e){$('#pgresult').textContent='Error: '+e.message+' · Revise el listado antes de reintentar.'}finally{pgSaving=false;await pgLoad()}};
+pgMode();
+
+/* Publicación y consulta oficial — no registra ejecución todavía */
+$('#pgpublish').onclick=async()=>{if(!isPlanner()||pgPublishing||pgSaving||pgPublication||!pgData.length||$('#pgpublish').disabled)return;const f=$('#pgdate').value,t=$('#pgturn').value;const pendientes=pgData.filter(x=>!x.condiciones_verificadas).length;if(!confirm('Publicar '+f+' '+t+' con '+pgData.length+' labores? '+pendientes+' con condiciones pendientes de verificar. La programación real queda bloqueada. No publicar datos de prueba.'))return;pgPublishing=true;$('#pgpublish').disabled=true;$('#pgsave').disabled=true;$('#pgdate').disabled=true;$('#pgturn').disabled=true;$('#pgreload').disabled=true;try{const r=await sb.rpc('publicar_guardia_cb',{p_fecha:f,p_turno:t});ck(r);tt('Guardia publicada.');}catch(e){tt('No se pudo confirmar: '+e.message+'. Consulta el estado antes de reintentar.')}finally{pgPublishing=false;$('#pgdate').disabled=false;$('#pgturn').disabled=false;$('#pgreload').disabled=false;await pgLoad()}};
+let rgToken=0;
+$('#t6').onclick=()=>tab(6);
+function rgOpen(){if(!$('#rgdate').value)$('#rgdate').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());rgLoad()}
+$('#rgdate').onchange=rgLoad;$('#rgturn').onchange=rgLoad;$('#rgreload').onclick=rgLoad;
+async function rgLoad(){const token=++rgToken,f=$('#rgdate').value,t=$('#rgturn').value;$('#rgrows').replaceChildren();$('#rgkpi').replaceChildren();$('#rgstatus').textContent='Consultando programación oficial…';if(!f){$('#rgstatus').textContent='Seleccione fecha';return}try{const p=await sb.from('publicaciones_cb').select('id,fecha_sap,publicado_en,es_prueba').eq('fecha',f).eq('turno',t).maybeSingle();ck(p);if(token!==rgToken)return;const rep=await sb.from('reportes_operativos_cb').select('id,estado,es_prueba').eq('fecha',f).eq('turno',t).maybeSingle();ck(rep);if(token!==rgToken)return;if(!p.data){$('#rgstatus').textContent='Sin programa publicado. Puede reportar NP.';reRender(f,t,null,[],rep.data);return}const rows=await loadProgramRows(f,t,p.data.id);if(token!==rgToken)return;$('#rgstatus').textContent='PUBLICADA · Fecha SAP: '+p.data.fecha_sap+' · '+rows.length+' labores';const sum=(a,r)=>rows.filter(x=>x.actividad===a&&(!r||x.raptor===r)).reduce((s,x)=>s+Number(x.cantidad),0);for(const [label,val] of [['Perforación / meta',sum('PERF')+' / 400 m'],['C_I',sum('CI')+' m'],['Placas',sum('PLACAS')+' und']]){const box=document.createElement('div'),small=document.createElement('small'),b=document.createElement('b');small.textContent=label;b.textContent=val;box.append(small,b);$('#rgkpi').append(box)}reRender(f,t,p.data,rows,rep.data)}catch(e){if(token===rgToken)$('#rgstatus').textContent='Error al consultar: '+e.message}}
+
+// Reporte 5.2: detalle por fila, una entrega atomica.
+let reContext=null,reBusy=false;
+const reEl=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+function reField(parent,label,type='text',value='',options=[]){const l=reEl('label',label),e=reEl(type==='select'?'select':'input');if(type==='select')for(const o of options)e.add(new Option(o[1],o[0]));else e.type=type;if(type==='checkbox')e.checked=!!value;else e.value=value;l.append(e);parent.append(l);return e}
+function reButton(parent,text,fn){const b=reEl('button',text);b.type='button';b.className='bt';b.onclick=fn;parent.append(b);return b}
+function reCard(parent,title){const d=reEl('section');d.className='card';d.append(reEl('h1',title));parent.append(d);return d}
+function reRow(parent){const d=reEl('div');d.className='row cbfields';parent.append(d);return d}
+const reNum=e=>{if(e.value.trim()===''||!Number.isFinite(Number(e.value))||Number(e.value)<0)throw Error('Complete cantidades válidas');return Number(e.value)};
+function reInt(e){const n=reNum(e);if(!Number.isSafeInteger(n))throw Error('Taladros y rutas deben ser enteros');return n}
+function reBindNPProject(item,row){
+ const fields=[item.level,item.ob,item.lab,item.ref];
+ const info=reEl('p');info.className='sub';info.setAttribute('role','status');row.after(info);
+ let timer,revision=0;item.cbVerified='';
+ const sync=()=>{
+  const code=item.cb.value.trim().toUpperCase();item.cb.value=code;
+  const ticket=++revision;clearTimeout(timer);item.cbVerified='';
+  for(const e of fields){e.parentNode.hidden=!!code; e.disabled=!!code;}
+  if(!code){info.textContent='Sin ID_CB: complete la ubicación manualmente. Pendiente de conciliación.';return;}
+  info.textContent='Consultando proyecto…';
+  timer=setTimeout(async()=>{
+   try{
+    const r=await sb.from('proyectos_cb').select('id_cb,id_proyecto').eq('id_cb',code).maybeSingle();ck(r);
+    if(ticket!==revision)return;
+    if(!r.data){info.textContent='ID_CB no encontrado. Corrija el código o déjelo vacío para registrar manualmente.';return;}
+    if(!r.data.id_proyecto?.trim()){info.textContent='Proyecto sin descripción. Consulte al planner.';return;}
+    item.cbVerified=code;info.textContent='Proyecto: '+r.data.id_proyecto;
+   }catch(e){if(ticket===revision)info.textContent='Error al consultar: '+e.message+'. Puede reintentar modificando el código.';}
+  },250);
+ };
+ item.cb.addEventListener('input',sync);sync();
+}
+function reExecution(ctx,p=null,group='R1'){const holder=ctx.blocks[p?(p.raptor||p.actividad):group];const d=reCard(holder.entries,p?`${p.raptor||''} · Ruta ${p.ruta} · ${p.id_cb} · ${p.id_proyecto}`:'Trabajo no programado (NP)');const item={d,p,groups:[]}; d.classList.add('report-point'); const title=d.firstChild; const details=reEl('details'); const summary=reEl('summary',title.textContent); title.remove(); details.append(summary); const body=reEl('div'); details.append(body); d.append(details); if(!p)details.open=true; const outer=d;ctx.items.push(item);if(p)body.append(reEl('p',`Programado: ${p.cantidad} ${p.unidad}`));else reButton(body,'Quitar NP',()=>{ctx.items=ctx.items.filter(x=>x!==item);d.remove();reTotals(ctx)});let r=reRow(body);item.act=reField(r,'Actividad','select',p?.actividad||(group==='CI'||group==='PLACAS'?group:'PERF'),[['PERF','Perforación'],['CI','Cableado e inyectado'],['PLACAS','Emplacado']]);item.rap=reField(r,'Raptor','select',p?.raptor||(group.startsWith('R')?group:'R1'),['R1','R2','R3'].map(x=>[x,x]));item.act.disabled=true;item.rap.disabled=true;item.act.parentNode.hidden=true;item.route=reField(r,'Ruta real','number',p?.ruta||'');item.result=reField(r,'Resultado','select','',[['','Elegir'],['CULMINADO','Ejecución completada'],['PARCIAL','Ejecución parcial'],['NO_EJECUTADO','No ejecutado']]);if(!p){r=reRow(body);item.cb=reField(r,'ID_CB (opcional)');item.level=reField(r,'Nivel (si no conoce ID_CB)');item.ob=reField(r,'OB');item.lab=reField(r,'Labor (si no conoce ID_CB)');item.ref=reField(r,'Referencia');item.replace=reField(r,'Reemplaza ruta programada (opcional)','select','',[['','Ninguna'],...ctx.rows.filter(x=>x.actividad===item.act.value&&x.raptor===(item.act.value==='PERF'?item.rap.value:null)).map(x=>[String(x.id),`${x.raptor||x.actividad} · ${x.ruta} · ${x.id_cb}`])]);reBindNPProject(item,r);}item.reason=reField(reRow(body),'Motivo de desvío / NP','select','',[['','Seleccionar motivo'],...MOT.map(x=>[x.nombre,x.nombre]),['Cambio de ruta','Cambio de ruta'],['Sin ventilación','Sin ventilación'],['Labor ocupada','Labor ocupada']]);item.cond=reField(reRow(body),'Condiciones verificadas en campo','checkbox',false);item.detail=reEl('div');body.append(item.detail);item.simple=reRow(body);item.nt=reField(item.simple,'Taladros / placas','number','');item.len=reField(item.simple,'Longitud (m)','number','');item.add=reButton(body,'+ Agregar fila',()=>reGroup(item,ctx));item.mode=()=>{const needsReason=['PARCIAL','NO_EJECUTADO'].includes(item.result.value);item.reason.parentNode.hidden=!needsReason;item.reason.required=needsReason;if(!needsReason)item.reason.value='';const active=!!item.result.value&&item.result.value!=='NO_EJECUTADO',perf=item.act.value==='PERF';item.rap.parentNode.hidden=true;item.detail.hidden=!active||!perf;item.add.hidden=!active||!perf;item.simple.hidden=!active||perf;item.len.parentNode.hidden=item.act.value==='PLACAS';reTotals(ctx)};item.act.onchange=item.result.onchange=item.mode;reGroup(item,ctx);item.mode();d.addEventListener('input',()=>reTotals(ctx));return item}
+function reGroup(item,ctx){const d=reCard(item.detail,'Fila / intersección');const g={d,parts:[],extra:[]};item.groups.push(g);g.name=reField(reRow(d),'Identificación');const row=reRow(d);row.classList.add('three');const n=reField(row,'Taladros dentro','number','0'),e=reField(row,'Taladros fuera','number','0'),l=reField(row,'Longitud (m)','number',item.groups.length>1?item.groups[item.groups.length-2].parts[0].l.value:'');n.min=e.min='0';n.step=e.step='1';l.min='0.01';l.step='any';const m=reField(reRow(d),'Motivo fuera de proyecto','select','',[['','Elegir'],...['Reperforación','Repase','Lavado','Otro'].map(x=>[x,x])]);g.parts.push({n,l});g.extra.push({n:e,l,m});g.output=reEl('p');g.output.className='row-summary';d.append(g.output);reButton(d,'Quitar fila',()=>{item.groups=item.groups.filter(x=>x!==g);d.remove();reTotals(ctx)});reTotals(ctx)}
+function reTotals(ctx){let net=0,extra=0;const sums={R1:[0,0],R2:[0,0],R3:[0,0]};for(const i of ctx.items){let a=0,b=0;for(const g of i.groups){const n=Number(g.parts[0].n.value)||0,e=Number(g.extra[0].n.value)||0,l=Number(g.parts[0].l.value)||0;g.extra[0].m.parentNode.hidden=e<=0;g.output.textContent=`Dentro: ${n*l} m · Fuera: ${e*l} m · Físico: ${(n+e)*l} m`;a+=n*l;b+=e*l}if(i.act.value!=='PERF'||!i.result.value||i.result.value==='NO_EJECUTADO'||ctx.states[i.rap.value]?.value==='SIN_REPORTE')continue;net+=a;extra+=b;sums[i.rap.value][0]+=a;sums[i.rap.value][1]+=b}for(const k of Object.keys(sums)){const b=ctx.blocks[k];if(b)b.total.textContent=ctx.states[k]?.value==='SIN_REPORTE'?'Sin reporte':`Neto: ${sums[k][0]} m · Fuera: ${sums[k][1]} m · Físico: ${sums[k][0]+sums[k][1]} m`}ctx.total.textContent=`Perforación neta: ${net} m · Fuera de proyecto: ${extra} m · Física: ${net+extra} m`;}
+function rePayload(ctx){if(ctx.stopsReady&&ctx.stops.some(s=>s.saved&&!s.saved.hasta))throw Error('Hay paradas sin hora fin: complete y confirme cada cierre antes de entregar la guardia');const states=Object.fromEntries(Object.entries(ctx.states).map(([k,v])=>[k,v.value]));if(Object.values(states).some(x=>!x))throw Error('Indique estado de los tres Raptor');const ejec=[];for(const i of ctx.items){const act=i.act.value,rap=act==='PERF'?i.rap.value:null;if(rap&&states[rap]==='SIN_REPORTE'){if(i.p&&!i.result.value)continue;throw Error('Equipo sin reporte: deje sus resultados vacíos o retire NP')}const res=i.result.value;if(!res)throw Error('Seleccione resultado de cada labor');if(res!=='CULMINADO'&&!i.reason.value.trim())throw Error('Seleccione motivo para ejecución parcial o no ejecutada');const x={programacion_id:i.p?.id||null,actividad:act,raptor:rap,ruta_real:i.route.value?reInt(i.route):null,resultado:res,motivo:res==='CULMINADO'?(i.p?'':'Trabajo no programado'):i.reason.value.trim(),condiciones_verificadas:i.cond.checked};if(!i.p){const code=i.cb.value.trim().toUpperCase();if(code&&i.cbVerified!==code)throw Error('Confirme un ID_CB válido en el trabajo NP o déjelo vacío para registrar manualmente');Object.assign(x,{id_cb:code||null,nivel:code?'':i.level.value.trim(),ob:code?'':i.ob.value.trim(),labor:code?'':i.lab.value.trim(),referencia:code?'':i.ref.value.trim(),reemplaza_programacion_id:i.replace.value||null});}if(act==='PERF'){x.detalle_perforacion=res==='NO_EJECUTADO'?[]:i.groups.map(g=>({fila:g.name.value.trim(),proyecto:g.parts.filter(a=>reInt(a.n)>0).map(a=>({taladros:reInt(a.n),longitud_m:reNum(a.l)})),fuera_proyecto:g.extra.filter(a=>reInt(a.n)>0).map(a=>({taladros:reInt(a.n),longitud_m:reNum(a.l),motivo:a.m.value.trim()}))}));}else if(res!=='NO_EJECUTADO'){x.taladros=reInt(i.nt);if(act==='CI')x.longitud_m=reNum(i.len)}ejec.push(x)}if(!ctx.stopsReady||ctx.stops.some(s=>s.busy||!s.saved||!s.saved.hasta||!s.detail.value.trim()||String(s.saved.motivo_id||'')!==s.m.value||(s.saved.detalle||'')!==s.detail.value))throw Error('Revise, guarde y finalice las paradas antes de entregar');const desv=[];return {p_fecha:ctx.f,p_turno:ctx.t,p_estados:states,p_ejecuciones:ejec,p_desvios:desv,p_es_prueba:ctx.pub?ctx.pub.es_prueba:ctx.test.checked}}
+function reStopStamp(ctx,v){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(v))throw Error('Complete las horas de inicio y fin de parada');const min=Number(v.slice(0,2))*60+Number(v.slice(3));let date=ctx.f;if(ctx.t==='DIA'){if(min<420||min>1080)throw Error('Parada fuera de guardia día (07:00–18:00)')}else{if(min>360&&min<1140)throw Error('Parada fuera de guardia noche (19:00–06:00)');if(min<=360){const d=new Date(ctx.f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);date=d.toISOString().slice(0,10)}}return date+'T'+v+':00-05:00'}
+function reStopData(ctx,s){const a=reStopStamp(ctx,s.a.value),b=reStopStamp(ctx,s.b.value);if(Date.parse(b)<=Date.parse(a))throw Error('La hora fin debe ser posterior a la hora inicio');if(!s.m.value)throw Error('Seleccione motivo de parada');return {raptor:s.rap.value,desde:a,hasta:b,motivo_id:s.m.value,codigo:null,detalle:s.detail.value.trim()||s.m.options[s.m.selectedIndex].text}}
+function reStop(ctx,k,saved=null){
+ const d=reCard(ctx.blocks[k].stopbox,'Parada'),s={d,saved,busy:false};ctx.stops.push(s);
+ const r=reRow(d);s.rap=reField(r,'Equipo','select',k,['R1','R2','R3','CI','PLACAS'].map(x=>[x,x]));s.rap.parentNode.hidden=true;
+ s.a=reField(r,'Hora inicio','text');s.a.readOnly=true;s.b=reField(r,'Hora fin real','time');s.b.step='60';
+ s.m=reField(reRow(d),'Motivo','select','',[['','Elegir'],...MOT.map(x=>[String(x.id),x.nombre])]);
+ const label=reEl('label','Observación (obligatoria)');s.detail=reEl('textarea');s.detail.rows=4;s.detail.required=true;s.detail.style.cssText='display:block;width:100%;min-height:100px;resize:vertical;box-sizing:border-box;font:inherit;padding:8px';label.append(s.detail);d.append(label);
+ const dur=reEl('p','Duración: —'),status=reEl('p');d.append(dur,status);
+ const clock=v=>v?new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(v)):'—';
+ const paint=()=>{const x=s.saved;s.a.value=clock(x?.desde);if(x?.hasta)s.b.value=clock(x.hasta);s.b.disabled=s.busy||!x||!!x.hasta;remove.hidden=!!x;remove.disabled=s.busy;save.disabled=s.busy||!s.m.value||!s.detail.value.trim()||!!(x?.hasta&&String(x.motivo_id)===s.m.value&&x.detalle===s.detail.value);let n=x?.hasta?Math.floor(Date.parse(x.hasta)/60000)-Math.floor(Date.parse(x.desde)/60000):null;dur.textContent=n!==null?'Duración: '+Math.floor(n/60)+' h '+n%60+' min':x?'Pendiente de hora fin':'Duración: —';};
+ const rpc=async action=>{if(s.busy)return false;s.busy=true;paint();try{const z=await sb.rpc('gestionar_parada_cb',{p_accion:action,p_fecha:ctx.f,p_turno:ctx.t,p_raptor:k,p_id:s.saved?.id||null,p_motivo:s.m.value?Number(s.m.value):null,p_detalle:s.detail.value,p_version:s.saved?.actualizado_en||null,p_hora_fin:action==='FINALIZAR'?s.b.value:null});ck(z);s.saved=z.data;status.textContent=action==='INICIAR'?'Inicio registrado. Complete motivo y observación.':s.saved.hasta?'Parada finalizada y guardada.':'Parada registrada. Pendiente de hora fin.';return true}catch(e){status.textContent='Error: '+e.message;return false}finally{s.busy=false;paint()}};
+ const save=reButton(d,'Registrar parada',async()=>{if(!s.m.value||!s.detail.value.trim())return;if(!s.saved&&!(await rpc('INICIAR')))return;if(s.b.value&&!s.saved.hasta){if(!confirm('¿Confirmar hora fin real '+s.b.value+'? Quedará bloqueada.'))return;await rpc('FINALIZAR')}else await rpc('DETALLE')});
+ const remove=reButton(d,'Quitar sin registrar',()=>{if(s.saved||s.busy)return;ctx.stops=ctx.stops.filter(x=>x!==s);d.remove()});
+ const auto=()=>{paint();if(!s.saved&&!s.busy&&(s.m.value||s.detail.value.trim()))rpc('INICIAR')};s.m.onchange=auto;s.detail.oninput=auto;s.b.oninput=paint;
+ if(saved){s.m.value=String(saved.motivo_id||'');s.detail.value=saved.detalle||'';status.textContent=saved.hasta?'Parada finalizada y guardada.':'Pendiente de hora fin.'}paint();
+}
+async function reLoadStops(ctx){ctx.stopsReady=false;try{const z=await sb.from('paradas_en_curso_cb').select('*').eq('fecha',ctx.f).eq('turno',ctx.t).order('desde');ck(z);if(reContext!==ctx)return;for(const x of z.data)reStop(ctx,x.raptor,x);ctx.stopsReady=true}catch(e){tt('No se pudieron recuperar las paradas: '+e.message)}}
+
+function reRender(f,t,pub,rows,report){const root=$('#rgrows');if(report){const d=reCard(root,'Reporte ya entregado');d.append(reEl('p',`ID ${report.id} · ${report.estado} · ${report.es_prueba?'PRUEBA':'OPERATIVO'}`));reButton(d,'Consultar resultados guardados',async()=>{try{const z=await sb.from('ejecucion_operativa_cb').select('*').eq('reporte_id',report.id);ck(z);const a=reCard(d,'Resultados');for(const x of z.data)a.append(reEl('p',`${x.raptor||x.actividad} · ${x.id_cb||'SIN ID_CB'} · ${x.labor} · ${x.cantidad} ${x.actividad==='PLACAS'?'und':'m'} · fuera: ${x.reperforacion_m} m`))}catch(e){tt(e.message)}});return}const d=reCard(root,'Entregar resultados de guardia');const ctx={f,t,pub,rows,items:[],stops:[],states:{},entries:reEl('div'),stopbox:reEl('div'),total:reEl('p')};reContext=ctx;if(pub?.es_prueba)d.append(reEl('p','PUBLICACIÓN DE PRUEBA — no usar en producción'));if(pub&&!pub.es_prueba&&isPlanner()){reButton(d,'Marcar publicación como prueba',async()=>{if(!confirm('¿Confirmas que toda esta publicación es de prueba?'))return;try{ck(await sb.rpc('marcar_publicacion_prueba_cb',{p_id:pub.id}));rgLoad()}catch(e){tt(e.message)}})}ctx.test=reField(d,'Reporte de prueba (sin publicación)','checkbox',false);ctx.test.parentNode.hidden=!!pub||!isPlanner();ctx.blocks={};const board=reEl('div');board.className='raptor-board';d.append(board);for(const k of ['R1','R2','R3','CI','PLACAS']){const perf=k.startsWith('R');const section=reEl('section');section.className='raptor-panel';(perf?board:d).append(section);const head=reEl('header',perf?`RAPTOR ${k[1]} · Meta 134 m`:k==='CI'?'CABLEADO E INYECTADO':'EMPLACADO');section.append(head);const body=reEl('div');body.className='raptor-body';section.append(body);const block={entries:reEl('div'),stopbox:reEl('div'),total:reEl('p')};ctx.blocks[k]=block;if(perf){ctx.states[k]=reField(reRow(body),'Estado del equipo','select','',[['','Elegir estado'],['OPERATIVO','Operativo'],['MANTENIMIENTO','Mantenimiento'],['INOPERATIVO','Inoperativo'],['SIN_OPERADOR','Sin operador'],['SIN_REPORTE','Sin reporte']]);ctx.states[k].onchange=()=>reTotals(ctx);body.append(block.total)}const group=rows.filter(x=>(x.raptor||x.actividad)===k).sort((a,b)=>a.ruta-b.ruta);body.append(reEl('h3','Puntos programados'));body.append(block.entries);if(!group.length)block.entries.append(reEl('p','Sin labores programadas'));{body.append(reEl('h3',perf?'Paradas del equipo':'Paradas de la actividad'),block.stopbox);reButton(body,'+ Agregar parada',()=>{if(!ctx.stopsReady){tt('Espere la carga de paradas');return}reStop(ctx,k)})}const np=reEl('div');np.className='np-zone';body.append(np);block.np=np;reButton(body,'+ Agregar no programado',()=>{const item=reExecution(ctx,null,k);np.append(item.d)})}for(const p of rows)reExecution(ctx,p);reLoadStops(ctx);d.append(ctx.total);reTotals(ctx);const status=reEl('p');const b=reButton(d,'Entregar reporte',async()=>{if(reBusy)return;try{const args=rePayload(ctx);if(!confirm(`Entregar guardia ${f} ${t}? No se podrá sobrescribir. ${args.p_es_prueba?'PRUEBA':'REPORTE OPERATIVO'}`))return;reBusy=true;b.disabled=true;status.textContent='Guardando…';const z=await sb.rpc('entregar_reporte_cb',args);ck(z);status.textContent='Guardado: '+z.data;await rgLoad()}catch(e){status.textContent='Error: '+e.message+' · Consulte antes de reintentar.'}finally{reBusy=false;b.disabled=false}});d.append(status)}
+
+  </script>
+ </body>
+</html>
